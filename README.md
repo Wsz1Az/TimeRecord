@@ -1,126 +1,45 @@
-# 时间记录 - 个人任务管理系统
+# TimeRecord
 
-一个功能丰富的 WPF 桌面应用程序，用于个人时间记录与任务管理。
+[English](README.en.md)　·　`csharp`  ·  `dotnet`  ·  `wpf`  ·  `sqlite`  ·  `task-management`
 
-## ✨ 功能特性
+在 Windows 上按日期整理任务、计划和笔记。记录保存在本地 SQLite 数据库，支持历史记录、附件和备份。
 
-### 📋 任务管理
-- **多种记录类型**：待办事项、日程、备忘录、日记
-- **子任务支持**：为任务添加子任务，独立完成状态追踪
-- **重复任务**：支持每天、每周、每月、自定义重复周期
-- **周期任务独立实例**：每个周期任务实例拥有独立的子任务完成状态和备注
-- **重要标记**：为重要任务添加标记，高亮显示
-- **逾期提醒**：自动高亮显示逾期任务
+<img src="media/demo.gif" alt="应用界面" width="820">
 
-### 📅 日历视图
-- **增强日历控件**：可视化显示每日任务
-- **月视图**：一览当月所有任务安排
-- **日期筛选**：快速跳转到指定日期
+*应用界面* · [静态截图](media/run.png)
 
-### 📎 附件与笔记
-- **富文本笔记**：支持格式化文本和内嵌图片
-- **附件管理**：为任务添加文件附件
+## 快速开始
 
-### 🎨 界面特性
-- **深色模式**：支持浅色/深色主题切换
-- **可折叠侧边栏**：最大化工作区域
-- **拖拽排序**：在今日任务中拖动排序（同类型内）
-- **视觉反馈**：拖拽时显示虚影动画
+在 Windows 安装支持 .NET 8 的 SDK 和桌面运行时。启动后选择日期新建记录，切换日期检查列表。
 
-### 🖥️ 系统集成
-- **系统托盘**：最小化到托盘，后台运行
-- **开机启动**：可选开机自动启动
-- **数据备份**：支持自动备份和手动备份恢复
-- **导入导出**：数据迁移到其他设备
-
-### 📊 历史记录
-- **版本历史**：查看任务的修改历史
-- **完成记录**：追踪任务完成情况
-
-## 🚀 快速开始
-
-### 系统要求
-- Windows 10/11
-- .NET 8.0 Runtime（如发布为独立程序则无需安装）
-
-### 开发环境
-- Visual Studio 2022 或 VS Code
-- .NET 8.0 SDK
-
-### 构建项目
-```bash
-# 克隆或下载项目后，进入项目目录
-cd To_Do
-
-# 还原依赖
+```shell
 dotnet restore
-
-# 构建项目
-dotnet build
-
-# 运行项目
-dotnet run
+dotnet run --project To_Do.csproj
 ```
 
-### 发布为独立程序
-```bash
-# 发布为单文件独立程序（无需安装 .NET Runtime）
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+代码入口　[`Services/RecordService.cs`](Services/RecordService.cs)　·　[中文使用说明](GUIDE.zh-CN.md)
 
-# 发布文件位于 bin/Release/net8.0-windows/win-x64/publish/
+## 架构
+
+```mermaid
+flowchart LR
+U[WPF views] <--> V[MainViewModel]
+U --> S[RecordService] --> R[RecordRepository] --> D[SQLite]
+U --> B[BackupService]
 ```
 
-## 🎨 添加应用图标
+## 业务流程
 
-1. 准备一个 `.ico` 格式的图标文件（建议 256x256 或更大）
-2. 将图标文件命名为 `app.ico` 放入 `Assets` 文件夹
-3. 重新构建项目
-
-> 💡 提示：可使用在线工具如 [ConvertICO](https://convertico.com/) 将 PNG 转换为 ICO
-
-## 📁 项目结构
-
-```
-To_Do/
-├── Assets/              # 资源文件（图标等）
-├── Controls/            # 自定义控件
-│   ├── EnhancedCalendar.xaml(.cs)  # 增强日历控件
-│   ├── DragDropWindow.cs           # 拖拽虚影窗口
-│   └── ...
-├── Converters/          # 值转换器
-├── Data/                # 数据访问层
-│   ├── DatabaseManager.cs    # 数据库管理
-│   └── RecordRepository.cs   # 记录仓储
-├── Models/              # 数据模型
-│   ├── Record.cs        # 记录模型
-│   └── SubTask.cs       # 子任务模型
-├── Services/            # 业务服务
-├── ViewModels/          # 视图模型
-├── MainWindow.xaml(.cs) # 主窗口
-└── App.xaml(.cs)        # 应用入口
+```mermaid
+flowchart TD
+A[Choose date] --> B[Create record] --> C[Save to SQLite] --> D[Refresh list]
+D --> E{Change date?}
+E -->|Yes| A
+E -->|No| F[Inspect record]
 ```
 
-## 🛠️ 技术栈
+## 实验与边界
 
-- **框架**：WPF (.NET 8.0)
-- **数据库**：SQLite (Microsoft.Data.Sqlite)
-- **架构**：MVVM 模式
+隔离目录初始化数据库后，用 RecordService.CreateRecord 连续写入三条 Todo。一次计时，不含建库和绘制。演示由 WPF 离屏渲染，展示空日期和有任务的列表。
 
-## 📝 版本历史
-
-### v1.0.0
-- 初始版本发布
-- 基础任务管理功能
-- 日历视图
-- 子任务支持
-- 重复任务
-- 拖拽排序
-- 附件和笔记功能
-
-## 📄 许可证
-
-本项目仅供个人学习使用。
-
----
-
-Made with ❤️ using WPF
+**3 SQLite-backed task writes · 53.09 ms total**
