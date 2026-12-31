@@ -1,0 +1,83 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 主背景色 -->
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#1a1a2e"/>
+    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#16213e"/>
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#1f2940"/>
+    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#232b3e"/>
+    <SolidColorBrush x:Key="HoverBackgroundBrush" Color="#2a3652"/>
+    <SolidColorBrush x:Key="SelectedBackgroundBrush" Color="#1a365d"/>
+    <SolidColorBrush x:Key="PressedBackgroundBrush" Color="#374151"/>
+    
+    <!-- 边框色 -->
+    <SolidColorBrush x:Key="BorderBrush" Color="#374151"/>
+    <SolidColorBrush x:Key="BorderHoverBrush" Color="#4B5563"/>
+    <SolidColorBrush x:Key="BorderFocusBrush" Color="#60A5FA"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#374151"/>
+    
+    <!-- 文字色 -->
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F9FAFB"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#D1D5DB"/>
+    <SolidColorBrush x:Key="TertiaryTextBrush" Color="#9CA3AF"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#6B7280"/>
+    <SolidColorBrush x:Key="LinkTextBrush" Color="#60A5FA"/>
+    
+    <!-- 强调色 -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#3B82F6"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#60A5FA"/>
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#2563EB"/>
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="#1E3A5F"/>
+    
+    <!-- 状态色 - 成功/绿色 -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#10B981"/>
+    <SolidColorBrush x:Key="SuccessHoverBrush" Color="#34D399"/>
+    <SolidColorBrush x:Key="SuccessLightBrush" Color="#064E3B"/>
+    <SolidColorBrush x:Key="SuccessBorderBrush" Color="#065F46"/>
+    
+    <!-- 状态色 - 危险/红色 -->
+    <SolidColorBrush x:Key="DangerBrush" Color="#EF4444"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="#F87171"/>
+    <SolidColorBrush x:Key="DangerLightBrush" Color="#450A0A"/>
+    <SolidColorBrush x:Key="DangerBorderBrush" Color="#7F1D1D"/>
+    
+    <!-- 状态色 - 警告/黄色 -->
+    <SolidColorBrush x:Key="WarningBrush" Color="#F59E0B"/>
+    <SolidColorBrush x:Key="WarningHoverBrush" Color="#FBBF24"/>
+    <SolidColorBrush x:Key="WarningLightBrush" Color="#451A03"/>
+    <SolidColorBrush x:Key="WarningBorderBrush" Color="#78350F"/>
+    
+    <!-- 滚动条颜色 -->
+    <SolidColorBrush x:Key="ScrollBarThumbBrush" Color="#4B5563"/>
+    <SolidColorBrush x:Key="ScrollBarTrackBrush" Color="Transparent"/>
+    
+    <!-- 输入框 -->
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#1f2940"/>
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#374151"/>
+    <SolidColorBrush x:Key="InputPlaceholderBrush" Color="#6B7280"/>
+    
+    <!-- 日历相关 -->
+    <SolidColorBrush x:Key="CalendarHeaderBrush" Color="#232b3e"/>
+    <SolidColorBrush x:Key="CalendarTodayBrush" Color="#1E3A5F"/>
+    <SolidColorBrush x:Key="CalendarSelectedBrush" Color="#3B82F6"/>
+    <SolidColorBrush x:Key="CalendarWeekendBrush" Color="#2D2020"/>
+    
+    <!-- 记录类型快捷筛选 -->
+    <SolidColorBrush x:Key="FilterTodayBrush" Color="#1E3A5F"/>
+    <SolidColorBrush x:Key="FilterTodayTextBrush" Color="#60A5FA"/>
+    <SolidColorBrush x:Key="FilterWeekBrush" Color="#064E3B"/>
+    <SolidColorBrush x:Key="FilterWeekTextBrush" Color="#34D399"/>
+    <SolidColorBrush x:Key="FilterMonthBrush" Color="#451A03"/>
+    <SolidColorBrush x:Key="FilterMonthTextBrush" Color="#FBBF24"/>
+    <SolidColorBrush x:Key="FilterAllBrush" Color="#3B1E54"/>
+    <SolidColorBrush x:Key="FilterAllTextBrush" Color="#C084FC"/>
+    
+    <!-- 菜单阴影 -->
+    <Color x:Key="ShadowColor">#000000</Color>
+    <sys:Double x:Key="ShadowOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.4</sys:Double>
+    
+    <!-- 其他 -->
+    <SolidColorBrush x:Key="OverlayBrush" Color="#CC000000"/>
+    <SolidColorBrush x:Key="CheckBoxBorderBrush" Color="#6B7280"/>
+
+</ResourceDictionary>

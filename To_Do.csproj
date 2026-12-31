@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    
+    <!-- 应用程序信息 -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Win32Icon>Assets\app.ico</Win32Icon>
+    <AssemblyTitle>时间记录</AssemblyTitle>
+    <Product>时间记录 - 个人任务管理系统</Product>
+    <Description>一个功能丰富的个人时间记录与任务管理应用</Description>
+    <Company>个人开发</Company>
+    <Copyright>Copyright © 2025</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    
+    <!-- 发布设置 -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.1" />
+  </ItemGroup>
+
+  <!-- 构建后自动设置 EXE 图标 (需要 rcedit: winget install rcedit) -->
+  <Target Name="SetExeIcon" AfterTargets="Build" Condition="Exists('$(OutDir)$(AssemblyName).exe')">
+    <Exec Command="&quot;$(LOCALAPPDATA)\Microsoft\WinGet\Packages\ElectronCommunity.rcedit_Microsoft.Winget.Source_8wekyb3d8bbwe\rcedit.exe&quot; &quot;$(OutDir)$(AssemblyName).exe&quot; --set-icon &quot;$(ProjectDir)Assets\app.ico&quot;" 
+          IgnoreExitCode="true" 
+          ContinueOnError="true"/>
+  </Target>
+
+</Project>
